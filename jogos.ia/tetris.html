@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tetris</title>
+  <link rel="stylesheet" href="tetris.css">
+</head>
+<body>
+  <main class="jogo">
+    <h1>Tetris</h1>
+
+    <div class="area">
+      <canvas id="game" width="300" height="600" aria-label="Tabuleiro do Tetris"></canvas>
+
+      <aside class="painel">
+        <section>
+          <h2>Próxima</h2>
+          <canvas id="next" width="120" height="120" aria-label="Próxima peça"></canvas>
+        </section>
+
+        <dl class="placar">
+          <div><dt>Pontos</dt><dd id="pontos">0</dd></div>
+          <div><dt>Nível</dt><dd id="nivel">1</dd></div>
+          <div><dt>Linhas</dt><dd id="linhas">0</dd></div>
+          <div><dt>Recorde</dt><dd id="recorde">0</dd></div>
+        </dl>
+
+        <div class="botoes" aria-label="Controles de toque">
+          <button type="button" data-acao="esquerda" aria-label="Mover para a esquerda">&larr;</button>
+          <button type="button" data-acao="girar" aria-label="Girar">&#8635;</button>
+          <button type="button" data-acao="direita" aria-label="Mover para a direita">&rarr;</button>
+          <button type="button" data-acao="descer" aria-label="Descer">&darr;</button>
+          <button type="button" data-acao="soltar" aria-label="Soltar de uma vez">Soltar</button>
+        </div>
+      </aside>
+    </div>
+
+    <p class="ajuda">
+      <kbd>&larr;</kbd> <kbd>&rarr;</kbd> movem, <kbd>&uarr;</kbd> ou <kbd>X</kbd> giram, <kbd>Z</kbd> gira ao contrário,
+      <kbd>&darr;</kbd> desce mais rápido, <kbd>Espaço</kbd> solta a peça, <kbd>P</kbd> pausa.
+    </p>
+  </main>
+  <script src="tetris.js"></script>
+</body>
+</html>

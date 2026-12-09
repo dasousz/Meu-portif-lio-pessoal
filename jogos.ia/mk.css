@@ -1,0 +1,205 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: radial-gradient(ellipse at center, #1a0606 0%, #050203 70%);
+  color: #f3e6c8;
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  overflow: hidden;
+}
+
+body { display: flex; align-items: center; justify-content: center; }
+
+#wrap {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  box-shadow: 0 0 80px rgba(255, 60, 0, 0.25), 0 0 0 2px #2a1408;
+  user-select: none;
+}
+
+#game { display: block; width: 100%; height: 100%; background: #000; }
+
+/* ---------- Telas sobrepostas ---------- */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2.5%;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.35) 0%, rgba(0,0,0,.8) 100%);
+}
+.screen.active { display: flex; animation: fadeIn .35s ease; }
+.screen.dim { background: rgba(0, 0, 0, .7); }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Logo ---------- */
+.logo {
+  font-family: 'Metal Mania', Impact, serif;
+  font-weight: normal;
+  font-size: clamp(44px, 9vw, 120px);
+  line-height: .88;
+  background: linear-gradient(#fff4b8 0%, #ffae2a 45%, #c2200a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 5px 0 #000) drop-shadow(0 0 22px rgba(255, 90, 0, .55));
+  animation: pulse 3s ease-in-out infinite;
+}
+.logo span { display: block; font-size: .62em; letter-spacing: .04em; }
+
+@keyframes pulse {
+  0%, 100% { filter: drop-shadow(0 5px 0 #000) drop-shadow(0 0 18px rgba(255, 90, 0, .45)); }
+  50%      { filter: drop-shadow(0 5px 0 #000) drop-shadow(0 0 34px rgba(255, 40, 0, .8)); }
+}
+
+.tag {
+  letter-spacing: .45em;
+  color: #c9a46a;
+  margin: .7em 0 1.4em;
+  font-size: clamp(13px, 1.9vw, 22px);
+}
+
+.title {
+  font-family: 'Metal Mania', Impact, serif;
+  font-weight: normal;
+  font-size: clamp(26px, 4.4vw, 54px);
+  color: #ffcf4a;
+  text-shadow: 0 3px 0 #000, 0 0 18px rgba(255, 80, 0, .6);
+  margin-bottom: 2%;
+}
+.title.big { font-size: clamp(40px, 7vw, 90px); }
+
+.foot, .hint {
+  margin-top: 1.4em;
+  color: #a88a66;
+  letter-spacing: .08em;
+  font-size: clamp(11px, 1.4vw, 17px);
+}
+
+/* ---------- Botões ---------- */
+.buttons { display: flex; flex-direction: column; gap: 10px; width: min(380px, 80%); }
+.row { display: flex; gap: 10px; }
+.row button { flex: 1; }
+
+button {
+  font-family: inherit;
+  font-size: clamp(17px, 2.3vw, 28px);
+  letter-spacing: .08em;
+  padding: .32em 1em;
+  color: #ffe9b0;
+  background: linear-gradient(#3a0c0c, #1a0505);
+  border: 2px solid #a3741c;
+  border-radius: 4px;
+  cursor: pointer;
+  text-shadow: 0 2px 0 #000;
+  transition: transform .12s, background .12s, box-shadow .12s, border-color .12s;
+}
+button.small { font-size: clamp(13px, 1.6vw, 19px); }
+button:hover, button:focus-visible {
+  outline: none;
+  background: linear-gradient(#7a1a0c, #3a0808);
+  border-color: #ffcc4a;
+  transform: scale(1.04);
+  box-shadow: 0 0 18px rgba(255, 120, 0, .45);
+}
+#btnBack { margin-top: 1.2em; width: min(260px, 60%); }
+
+/* ---------- Seleção ---------- */
+#roster {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.6%;
+  width: 92%;
+}
+
+.card {
+  position: relative;
+  background: linear-gradient(#1c0c0a, #0c0505);
+  border: 3px solid #3b2a1a;
+  border-radius: 6px;
+  padding: 4px 4px 8px;
+  cursor: pointer;
+  transition: transform .15s, border-color .15s, box-shadow .15s;
+}
+.card:hover { transform: translateY(-3px); }
+.card canvas { width: 100%; display: block; border-radius: 3px; }
+
+.card .cname {
+  font-family: 'Metal Mania', Impact, serif;
+  font-size: clamp(15px, 2.4vw, 30px);
+  color: #ffd36b;
+  text-shadow: 0 2px 0 #000;
+  margin-top: 2px;
+}
+.card .cdesc { font-size: clamp(9px, 1.15vw, 15px); color: #c9a98a; letter-spacing: .05em; }
+.card .cspec { font-size: clamp(9px, 1.05vw, 14px); color: #ff9a5a; letter-spacing: .04em; margin: 2px 0 4px; }
+
+.stat {
+  display: flex; align-items: center; gap: 6px;
+  font-size: clamp(8px, 1vw, 13px);
+  margin: 2px 8px;
+  color: #b8977a;
+}
+.stat span { width: 3.2em; text-align: left; }
+.stat i { flex: 1; height: 6px; background: #2a1a12; border-radius: 3px; overflow: hidden; }
+.stat i b { display: block; height: 100%; background: linear-gradient(90deg, #ff6a00, #ffd34a); }
+
+.card .tagp {
+  position: absolute; top: 8px;
+  padding: 0 7px;
+  font-size: clamp(11px, 1.4vw, 18px);
+  border-radius: 3px;
+  color: #fff;
+  text-shadow: 0 1px 0 #000;
+  display: none;
+}
+.card .t1 { left: 8px; background: #d8291e; }
+.card .t2 { right: 8px; background: #1f78d1; }
+.card.p1 .t1, .card.p2 .t2 { display: block; }
+.card.lock1 .t1::after, .card.lock2 .t2::after { content: ' ✔'; }
+
+.card.p1 { border-color: #ff3b2f; box-shadow: 0 0 20px rgba(255, 59, 47, .8); }
+.card.p2 { border-color: #3fa0ff; box-shadow: 0 0 20px rgba(63, 160, 255, .8); }
+.card.p1.p2 { border-color: #c06bff; box-shadow: 0 0 20px rgba(192, 107, 255, .8); }
+
+.picks {
+  display: flex; justify-content: space-between;
+  width: 92%;
+  margin-top: 1.6%;
+  font-size: clamp(16px, 2.4vw, 30px);
+  letter-spacing: .06em;
+}
+.picks b { padding: 0 8px; border-radius: 3px; margin-right: 6px; color: #fff; font-weight: normal; }
+.c1 { color: #ff6b5a; } .c2 { color: #6bb8ff; }
+.picks .c1 { background: #d8291e; color: #fff; }
+.picks .c2 { background: #1f78d1; color: #fff; }
+
+/* ---------- Controles ---------- */
+.ctrl-grid { display: flex; gap: 3%; width: 94%; justify-content: center; }
+table {
+  border-collapse: collapse;
+  background: rgba(20, 6, 6, .85);
+  border: 2px solid #5a3a1a;
+  font-size: clamp(11px, 1.55vw, 20px);
+  letter-spacing: .04em;
+}
+th { color: #ffcf4a; padding: 6px 10px; border-bottom: 2px solid #5a3a1a; font-weight: normal; }
+td { padding: 4px 10px; text-align: left; border-bottom: 1px solid #2e1a10; }
+td.red { color: #ff4a3a; }
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 .35em;
+  text-align: center;
+  font-family: inherit;
+  background: #2a1a12;
+  border: 1px solid #a3741c;
+  border-bottom-width: 3px;
+  border-radius: 4px;
+  color: #ffe9b0;
+}

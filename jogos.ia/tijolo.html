@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Quebra-Tijolos Neon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tijolo.css">
+</head>
+<body>
+  <div id="wrap">
+    <canvas id="game" width="800" height="600"></canvas>
+
+    <div id="menu" class="screen active">
+      <h1>QUEBRA<span>TIJOLOS</span><em>NEON</em></h1>
+      <p class="best">Recorde: <b id="bestMenu">0</b></p>
+      <button id="btnPlay">JOGAR</button>
+      <div class="help">
+        <p><b>Mover:</b> mouse, toque ou ← →</p>
+        <p><b>Lançar bola:</b> clique, toque ou Espaço</p>
+        <p><b>Pausar:</b> P ou Esc</p>
+      </div>
+      <div class="powers">
+        <span class="pw w">⟷ Raquete larga</span>
+        <span class="pw m">●● Multibola</span>
+        <span class="pw s">⏱ Câmera lenta</span>
+        <span class="pw l">♥ Vida extra</span>
+        <span class="pw f">🔥 Bola de fogo</span>
+      </div>
+    </div>
+
+    <div id="pause" class="screen">
+      <h2>PAUSADO</h2>
+      <button id="btnResume">CONTINUAR</button>
+      <button id="btnQuit" class="ghost">MENU</button>
+    </div>
+
+    <div id="over" class="screen">
+      <h2 id="overTitle">FIM DE JOGO</h2>
+      <p class="final">Pontos: <b id="finalScore">0</b></p>
+      <p class="best" id="newBest"></p>
+      <button id="btnAgain">JOGAR DE NOVO</button>
+      <button id="btnMenu" class="ghost">MENU</button>
+    </div>
+  </div>
+  <script src="tijolo.js"></script>
+</body>
+</html>

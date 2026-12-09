@@ -1,0 +1,64 @@
+:root {
+  --ceu-topo: #2b2d5b;
+  --ceu-base: #f4a259;
+  --nuvem: #fde2c4;
+  --aviao: #f1faee;
+  --asa: #2a9d8f;
+  --inimigo: #e63946;
+  --inimigo-escuro: #7a1f2b;
+  --tiro: #ffd166;
+  --texto: #fff4e6;
+  --fundo: #14142b;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.jogo {
+  width: min(96vw, 960px);
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 900 / 520;
+  border: 3px solid var(--ceu-base);
+  border-radius: 10px;
+  background: var(--ceu-topo);
+  touch-action: none;
+}
+
+.ajuda {
+  margin: 14px auto 0;
+  max-width: 64ch;
+  line-height: 1.6;
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--ceu-base);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.85em;
+}

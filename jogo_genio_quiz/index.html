@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gênio Quiz - 60 Questões</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #0D1117;
+      color: #C9D1D9;
+      padding: 20px;
+    }
+
+    .jogo-container {
+      width: 100%;
+      max-width: 620px;
+      background-color: #161B22;
+      border: 3px solid #222938;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      text-align: center;
+      position: relative;
+    }
+
+    .cabecalho-jogo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #222938;
+    }
+
+    .centro-cabecalho {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-nivel {
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .badge-nivel.facil {
+      background-color: rgba(46, 160, 67, 0.2);
+      color: #3fb950;
+      border: 1px solid #3fb950;
+    }
+
+    .badge-nivel.medio {
+      background-color: rgba(245, 200, 76, 0.2);
+      color: #f5c84c;
+      border: 1px solid #f5c84c;
+    }
+
+    .badge-nivel.dificil {
+      background-color: rgba(248, 81, 73, 0.2);
+      color: #f85149;
+      border: 1px solid #f85149;
+    }
+
+    .titulo-jogo {
+      font-weight: 800;
+      font-size: 13px;
+      color: #8b949e;
+      cursor: pointer;
+    }
+
+    .numero-questao {
+      background-color: #f5c84c;
+      color: #0D1117;
+      font-weight: 900;
+      font-size: 19px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .numero-questao:hover {
+      transform: scale(1.1);
+    }
+
+    .vidas {
+      font-size: 20px;
+      letter-spacing: 2px;
+    }
+
+    .pergunta {
+      font-size: 21px;
+      font-weight: bold;
+      margin-bottom: 28px;
+      line-height: 1.4;
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .palavra-secreta {
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .opcoes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .btn-opcao {
+      background-color: #21262D;
+      color: #C9D1D9;
+      border: 2px solid #30363D;
+      border-radius: 10px;
+      padding: 16px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-opcao:hover {
+      background-color: #30363D;
+      border-color: #f5c84c;
+      transform: translateY(-2px);
+    }
+
+    .btn-acao {
+      margin-top: 20px;
+      background-color: #f5c84c;
+      color: #0D1117;
+      border: none;
+      padding: 15px 30px;
+      font-size: 17px;
+      font-weight: 900;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .btn-acao:hover {
+      background-color: #e0b43b;
+      transform: scale(1.03);
+    }
+
+    .tela-status h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .aviso-pegadinha {
+      margin-top: 20px;
+      font-size: 13px;
+      color: #8b949e;
+      min-height: 20px;
+    }
+
+    @keyframes tremer {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      50% { transform: translateX(10px); }
+      75% { transform: translateX(-10px); }
+    }
+
+    .erro-animacao {
+      animation: tremer 0.3s ease-in-out;
+      border-color: #f85149 !important;
+    }
+
+    @media (max-width: 500px) {
+      .opcoes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="jogo-container" id="caixaJogo">
+    <div class="cabecalho-jogo" id="cabecalho">
+      <div class="numero-questao" id="numQuestao" title="Será que é aqui?">1</div>
+      <div class="centro-cabecalho">
+        <div class="badge-nivel facil" id="nivelDisplay">Nível Fácil</div>
+        <div class="titulo-jogo" id="tituloJogo">GÊNIO QUIZ (1/60)</div>
+      </div>
+      <div class="vidas" id="vidasDisplay">❤️❤️❤️</div>
+    </div>
+
+    <div id="areaJogo"></div>
+  </div>
+
+  <script>
+    const bancoNiveis = [
+      // ==================== NÍVEL FÁCIL (20 QUESTÕES) ====================
+      {
+        id: "facil",
+        nome: "Nível Fácil",
+        questoes: [
+          { numero: 1, pergunta: "Se 1 gato come 1 rato em 1 minuto, quanto tempo 100 gatos levam para comer 100 ratos?", opcoes: ["100 minutos", "1 minuto", "10 minutos", "50 minutos"], correta: 1, dica: "Todos comem ao mesmo tempo!" },
+          { numero: 2, pergunta: "O pai de Joãozinho tem 4 filhos: Zé, Zeca, Zico e...", opcoes: ["Zezinho", "Zacarias", "Joãozinho", "Zé Carlos"], correta: 2, dica: "Leia o início da frase." },
+          { numero: 3, pergunta: "Quantos animais de cada espécie Moisés colocou na arca?", opcoes: ["Dois de cada", "Um casal", "Sete de cada", "Nenhum"], correta: 3, dica: "Quem construiu a arca mesmo?" },
+          { numero: 4, pergunta: "O que pesa mais: 1 kg de chumbo ou 1 kg de algodão?", opcoes: ["1 kg de chumbo", "1 kg de algodão", "Pesam igual", "Depende do vento"], correta: 2, dica: "Ambos têm 1 kg." },
+          { numero: 5, pergunta: "Qual o número desta questão?", opcoes: ["4", "6", "55", "Cinco"], correta: -1, pegadinhaNumero: true, dica: "Olhe para o círculo amarelo no canto!" },
+          { numero: 6, pergunta: "Quantos meses do ano têm 28 dias?", opcoes: ["Apenas 1", "Todos os 12", "6 meses", "Nenhum"], correta: 1, dica: "Todo mês tem pelo menos 28 dias." },
+          { numero: 7, pergunta: "Um trem elétrico vai para o norte a 100 km/h. Para onde vai a fumaça?", opcoes: ["Para o sul", "Para o norte", "Para cima", "Não tem fumaça"], correta: 3, dica: "Leia o tipo de trem." },
+          { numero: 8, pergunta: "Qual é a cor do cavalo branco de Napoleão?", opcoes: ["Preto", "Marrom", "Branco", "Cinza"], correta: 2, dica: "A resposta está na pergunta." },
+          { numero: 9, pergunta: "Clique no <span class='palavra-secreta' id='segredoPalavra'>vermelho</span> para avançar!", opcoes: ["Azul", "Verde", "Amarelo", "Roxo"], correta: -1, dica: "Clique literalmente na palavra." },
+          { numero: 10, pergunta: "Você entra em um quarto escuro com 1 fósforo. Tem uma vela, um lampião e uma lareira. O que acende primeiro?", opcoes: ["A vela", "O lampião", "A lareira", "O fósforo"], correta: 3, dica: "Sem ele nada mais acende." },
+          { numero: 11, pergunta: "Quantos lados tem um círculo?", opcoes: ["Nenhum", "Dois (dentro e fora)", "Infinitos", "Um"], correta: 1, dica: "O lado de dentro e o lado de fora." },
+          { numero: 12, pergunta: "O que é que quanto mais se tira, maior fica?", opcoes: ["Dinheiro", "Um buraco", "Dívida", "Tempo"], correta: 1, dica: "Cave na terra para ver." },
+          { numero: 13, pergunta: "Se você tem 3 maçãs e tira 2, com quantas maçãs você fica?", opcoes: ["1 maçã", "2 maçãs", "3 maçãs", "Nenhuma"], correta: 1, dica: "Você pegou 2 para você!" },
+          { numero: 14, pergunta: "Qual palavra sempre é escrita incorretamente no dicionário?", opcoes: ["Exceção", "Incorretamente", "Paralelepípedo", "Asterisco"], correta: 1, dica: "Leia a frase ao pé da letra." },
+          { numero: 15, pergunta: "O que sobe quando a chuva desce?", opcoes: ["O nível do mar", "O guarda-chuva", "As nuvens", "O vento"], correta: 1, dica: "Você usa para não se molhar." },
+          { numero: 16, pergunta: "Qual o plural de 'cidadão'?", opcoes: ["Cidadões", "Cidadãos", "Cidadães", "Cidadãozinhos"], correta: 1, dica: "Termina em -ãos." },
+          { numero: 17, pergunta: "Um avião cai exatamente na fronteira entre Brasil e Argentina. Onde enterram os sobreviventes?", opcoes: ["No Brasil", "Na Argentina", "Não enterram", "No país de origem"], correta: 2, dica: "Sobreviventes estão vivos!" },
+          { numero: 18, pergunta: "Quantas patas tem um casal de patos?", opcoes: ["2 patas", "4 patas", "6 patas", "8 patas"], correta: 1, dica: "Cada pato tem 2 patas." },
+          { numero: 19, pergunta: "Qual mês vem antes de novembro?", opcoes: ["Setembro", "Outubro", "Dezembro", "Agosto"], correta: 1, dica: "Mês 10 do calendário." },
+          { numero: 20, pergunta: "Para terminar o Nível Fácil, clique no <span class='palavra-secreta' id='segredoPalavra'>20</span>... ops, ou no número?", opcoes: ["Aqui!", "Não aqui", "Talvez", "Errado"], correta: -1, pegadinhaNumero: true, dica: "Pode clicar no 20 do texto ou na bolinha!" }
+        ]
+      },
+
+      // ==================== NÍVEL MÉDIO (20 QUESTÕES) ====================
+      {
+        id: "medio",
+        nome: "Nível Médio",
+        questoes: [
+          { numero: 21, pergunta: "Você está numa corrida e ultrapassa o 2º colocado. Em que posição você fica?", opcoes: ["1º lugar", "2º lugar", "3º lugar", "Último lugar"], correta: 1, dica: "Você assumiu a posição dele." },
+          { numero: 22, pergunta: "Quantas vezes o algarismo '9' aparece de 1 a 100?", opcoes: ["10 vezes", "19 vezes", "20 vezes", "21 vezes"], correta: 2, dica: "Conte o 90, 91, 92... e os dois 9s do 99!" },
+          { numero: 23, pergunta: "Qual é a cor real da 'caixa preta' dos aviões?", opcoes: ["Preta", "Cinza escuro", "Laranja", "Azul marinho"], correta: 2, dica: "Precisa destacar nos destroços." },
+          { numero: 24, pergunta: "Um médico te dá 3 comprimidos para tomar 1 a cada 30 minutos. Quanto tempo duram?", opcoes: ["1h30", "1 hora", "30 minutos", "2 horas"], correta: 1, dica: "1º agora, 2º em 30 min, 3º em 60 min." },
+{ numero: 25, pergunta: "Qual é o país conhecido como 'Terra do Sol Nascente'?", opcoes: ["China", "Coreia do Sul", "Japão", "Tailândia"], correta: 2, dica: "Tem um círculo vermelho na bandeira." },
+{ numero: 26, pergunta: "Se você ultrapassar o último colocado em uma corrida, em que posição fica?", opcoes: ["Penúltimo", "Último", "Impossível", "Primeiro"], correta: 2, dica: "Como você ultrapassa quem já está atrás de todo mundo?" },
+{ numero: 27, pergunta: "Qual o maior planeta do Sistema Solar?", opcoes: ["Saturno", "Terra", "Júpiter", "Urano"], correta: 2, dica: "É um gigante gasoso." },
+{ numero: 28, pergunta: "Em que ano o homem pisou na Lua pela primeira vez?", opcoes: ["1965", "1969", "1971", "1959"], correta: 1, dica: "Missão Apollo 11." },
+{ numero: 29, pergunta: "Qual elemento químico tem o símbolo 'Au'?", opcoes: ["Prata", "Alumínio", "Ouro", "Cobre"], correta: 2, dica: "Vem do latim 'Aurum'." },
+{ numero: 30, pergunta: "Clique no título do jogo lá em cima!", opcoes: ["Botão A", "Botão B", "Botão C", "Botão D"], correta: -1, pegadinhaTitulo: true, dica: "Clique onde está escrito GÊNIO QUIZ no topo!" },
+{ numero: 31, pergunta: "Quantos ossos tem o corpo humano adulto aproximadamente?", opcoes: ["156", "206", "256", "306"], correta: 1, dica: "Pouco mais de duzentos." },
+{ numero: 32, pergunta: "Qual é a capital da Austrália?", opcoes: ["Sydney", "Melbourne", "Camberra", "Perth"], correta: 2, dica: "Não é a cidade mais famosa!" },
+{ numero: 33, pergunta: "Quem pintou a obra 'Guernica'?", opcoes: ["Salvador Dalí", "Pablo Picasso", "Van Gogh", "Claude Monet"], correta: 1, dica: "Pintor espanhol criador do cubismo." },
+{ numero: 34, pergunta: "Qual é o metal mais abundante na crosta terrestre?", opcoes: ["Ferro", "Alumínio", "Cobre", "Ouro"], correta: 1, dica: "Usado em latinhas de refrigerante." },
+{ numero: 35, pergunta: "Quantos corações tem um polvo?", opcoes: ["1", "2", "3", "4"], correta: 2, dica: "Dois bombeiam para as brânquias e um para o corpo." },
+{ numero: 36, pergunta: "Qual idioma tem mais falantes nativos no mundo?", opcoes: ["Inglês", "Espanhol", "Mandarim", "Hindi"], correta: 2, dica: "Falado na China." },
+{ numero: 37, pergunta: "Se 5 máquinas fazem 5 peças em 5 minutos, quanto tempo 100 máquinas levam para fazer 100 peças?", opcoes: ["100 minutos", "5 minutos", "20 minutos", "1 minuto"], correta: 1, dica: "Cada máquina leva 5 minutos para fazer 1 peça." },
+{ numero: 38, pergunta: "Qual vitamina o corpo produz ao tomar sol?", opcoes: ["Vitamina A", "Vitamina C", "Vitamina D", "Vitamina E"], correta: 2, dica: "Essencial para os ossos." },
+{ numero: 39, pergunta: "Em qual continente fica o deserto do Saara?", opcoes: ["Ásia", "África", "América do Sul", "Oceania"], correta: 1, dica: "Norte do continente africano." },
+{ numero: 40, pergunta: "Onde está o botão escondido desta questão?", opcoes: ["Aqui", "Ali", "Lá", "Cá"], correta: -1, pegadinhaNumero: true, dica: "A bolinha amarela do 40 nunca falha!" }
+]
+},
+// ==================== NÍVEL DIFÍCIL (20 QUESTÕES) ====================
+{
+id: "dificil",
+nome: "Nível Difícil",
+questoes: [
+{ numero: 41, pergunta: "Qual o próximo número da sequência: 1, 11, 21, 1211, 111221, ...?", opcoes: ["312211", "411221", "211221", "132211"], correta: 0, dica: "Leia em voz alta quantos de cada algarismo há no anterior." },
+{ numero: 42, pergunta: "Se um galo bota um ovo no topo de um telhado inclinado para o leste, para onde o ovo cai?", opcoes: ["Para o leste", "Para o oeste", "Não cai", "Depende do vento"], correta: 2, dica: "Galos não botam ovos!" },
+{ numero: 43, pergunta: "Qual é o único mamífero naturalmente capaz de voar de verdade?", opcoes: ["Esquilo-voador", "Morcego", "Avestruz", "Ornitorrinco"], correta: 1, dica: "O único com voo ativo." },
+{ numero: 44, pergunta: "Se ontem fosse amanhã, hoje seria sexta-feira. Que dia é hoje de verdade?", opcoes: ["Quarta-feira", "Quinta-feira", "Sábado", "Domingo"], correta: 3, dica: "Se hoje é Domingo, amanhã é Segunda..." },
+{ numero: 45, pergunta: "Qual planeta gira no sentido horário (retrógrado) em torno de seu eixo?", opcoes: ["Marte", "Júpiter", "Vênus", "Netuno"], correta: 2, dica: "O segundo planeta a partir do Sol." },
+{ numero: 46, pergunta: "Quantas letras tem a palavra 'RESPOSTA'?", opcoes: ["7", "9", "10", "Nenhuma das opções"], correta: 3, dica: "R-E-S-P-O-S-T-A tem 8 letras." },
+{ numero: 47, pergunta: "Qual é o país com o maior número de ilhas no mundo?", opcoes: ["Indonésia", "Filipinas", "Suécia", "Japão"], correta: 2, dica: "País nórdico com mais de 260 mil ilhas." },
+{ numero: 48, pergunta: "Qual é o menor osso do corpo humano?", opcoes: ["Martelo", "Bigorna", "Estribo", "Falange"], correta: 2, dica: "Fica dentro do ouvido." },
+{ numero: 49, pergunta: "Em que ano caiu o Muro de Berlim?", opcoes: ["1987", "1989", "1991", "1985"], correta: 1, dica: "Final da década de 1980." },
+{ numero: 50, pergunta: "Clique exatamente no ponto final desta frase.", opcoes: ["Ponto 1", "Ponto 2", "Ponto 3", "Ponto 4"], correta: -1, dica: "Clique na palavra 'ponto final' na pergunta!" },
+{ numero: 51, pergunta: "Qual é o elemento mais leve da tabela periódica?", opcoes: ["Hélio", "Hidrogênio", "Lítio", "Oxigênio"], correta: 1, dica: "Número atômico 1." },
+{ numero: 52, pergunta: "Quem escreveu 'Dom Quixote'?", opcoes: ["William Shakespeare", "Miguel de Cervantes", "Machado de Assis", "Dante Alighieri"], correta: 1, dica: "Escritor espanhol." },
+{ numero: 53, pergunta: "Qual é a velocidade aproximada da luz no vácuo?", opcoes: ["300 mil km/s", "150 mil km/s", "30 mil km/s", "3 milhões km/s"], correta: 0, dica: "Cerca de 3 x 10^8 m/s." },
+{ numero: 54, pergunta: "Quantos graus tem a soma dos ângulos internos de um triângulo?", opcoes: ["90°", "180°", "270°", "360°"], correta: 1, dica: "Metade de um quadrado." },
+{ numero: 55, pergunta: "Qual o nome da galáxia mais próxima da Via Láctea?", opcoes: ["Andrômeda", "Sombreiro", "Triângulo", "Centaurus A"], correta: 0, dica: "Começa com a letra A." },
+{ numero: 56, pergunta: "Qual cientista propôs a Teoria da Relatividade Geral?", opcoes: ["Isaac Newton", "Nikola Tesla", "Albert Einstein", "Galileu Galilei"], correta: 2, dica: "Famoso pela equação E=mc²." },
+{ numero: 57, pergunta: "Em CSS, qual propriedade controla a transparência de um elemento?", opcoes: ["visibility", "opacity", "display", "filter"], correta: 1, dica: "Vai de 0 a 1." },
+          { numero: 58, pergunta: "Qual é o maior oceano da Terra?", opcoes: ["Atlântico", "Índico", "Pacífico", "Ártico"], correta: 2, dica: "Cobre cerca de um terço da superfície terrestre." },
+          { numero: 59, pergunta: "Quantos segundos há em uma hora?", opcoes: ["60", "600", "3600", "360"], correta: 2, dica: "60 minutos x 60 segundos." },
+          { numero: 60, pergunta: "QUESTÃO FINAL! Clique no <span class='palavra-secreta' id='segredoPalavra'>GÊNIO QUIZ</span> no topo para vencer!", opcoes: ["Vencer", "Ganhar", "Zerar", "Concluir"], correta: -1, pegadinhaTitulo: true, dica: "Olhe para o texto cinza abaixo do badge Nível Difícil!" }
+        ]
+      }
+    ];
+
+    let nivelAtualIndex = 0;
+    let questaoAtualIndex = 0;
+    let vidas = 3;
+
+    const caixaJogoEl = document.getElementById("caixaJogo");
+    const areaJogoEl = document.getElementById("areaJogo");
+    const cabecalhoEl = document.getElementById("cabecalho");
+    const numQuestaoEl = document.getElementById("numQuestao");
+    const nivelDisplayEl = document.getElementById("nivelDisplay");
+    const tituloJogoEl = document.getElementById("tituloJogo");
+    const vidasDisplayEl = document.getElementById("vidasDisplay");
+
+    function atualizarCabecalho(numeroGeral) {
+      const nivelObj = bancoNiveis[nivelAtualIndex];
+      nivelDisplayEl.textContent = nivelObj.nome;
+      nivelDisplayEl.className = "badge-nivel " + nivelObj.id;
+      tituloJogoEl.textContent = "GÊNIO QUIZ (" + numeroGeral + "/60)";
+      vidasDisplayEl.textContent = "❤️".repeat(vidas) + "🖤".repeat(3 - vidas);
+    }
+
+    function carregarQuestao() {
+      cabecalhoEl.style.display = "flex";
+      const nivelObj = bancoNiveis[nivelAtualIndex];
+      const q = nivelObj.questoes[questaoAtualIndex];
+
+      atualizarCabecalho(q.numero);
+      numQuestaoEl.textContent = q.numero;
+      areaJogoEl.innerHTML = "";
+
+      const perguntaDiv = document.createElement("div");
+      perguntaDiv.className = "pergunta";
+      perguntaDiv.innerHTML = q.pergunta;
+      areaJogoEl.appendChild(perguntaDiv);
+
+      const gridOpcoesDiv = document.createElement("div");
+      gridOpcoesDiv.className = "opcoes-grid";
+      areaJogoEl.appendChild(gridOpcoesDiv);
+
+      const dicaDiv = document.createElement("div");
+      dicaDiv.className = "aviso-pegadinha";
+      dicaDiv.textContent = q.dica;
+      areaJogoEl.appendChild(dicaDiv);
+
+      const segredoEl = document.getElementById("segredoPalavra");
+      if (segredoEl) {
+        segredoEl.onclick = function() { avancarQuestao(); };
+      }
+
+      q.opcoes.forEach(function(opcao, index) {
+        const botao = document.createElement("button");
+        botao.type = "button";
+        botao.className = "btn-opcao";
+        botao.textContent = opcao;
+        botao.onclick = function() { verificarResposta(index); };
+        gridOpcoesDiv.appendChild(botao);
+      });
+    }
+
+    function verificarResposta(indiceEscolhido) {
+      const q = bancoNiveis[nivelAtualIndex].questoes[questaoAtualIndex];
+      if (indiceEscolhido === q.correta) {
+        avancarQuestao();
+      } else {
+        perderVida();
+      }
+    }
+
+    numQuestaoEl.onclick = function() {
+      const q = bancoNiveis[nivelAtualIndex].questoes[questaoAtualIndex];
+      if (q.pegadinhaNumero) {
+        avancarQuestao();
+      } else {
+        perderVida();
+      }
+    };
+
+    tituloJogoEl.onclick = function() {
+      const q = bancoNiveis[nivelAtualIndex].questoes[questaoAtualIndex];
+      if (q.pegadinhaTitulo) {
+        avancarQuestao();
+      } else {
+        perderVida();
+      }
+    };
+
+    function avancarQuestao() {
+      const nivelObj = bancoNiveis[nivelAtualIndex];
+      questaoAtualIndex++;
+
+      if (questaoAtualIndex < nivelObj.questoes.length) {
+        carregarQuestao();
+      } else {
+        if (nivelAtualIndex + 1 < bancoNiveis.length) {
+          mostrarTransicaoNivel();
+        } else {
+          mostrarTelaFinal(true);
+        }
+      }
+    }
+
+    function mostrarTransicaoNivel() {
+      const nivelConcluido = bancoNiveis[nivelAtualIndex].nome;
+      const proximoNivel = bancoNiveis[nivelAtualIndex + 1].nome;
+
+      cabecalhoEl.style.display = "none";
+      areaJogoEl.innerHTML =
+        '<div class="tela-status">' +
+          '<h2 style="color: #3fb950;">🎉 ' + nivelConcluido + ' Concluído!</h2>' +
+          '<p>Você acertou todas as 20 questões desta etapa! Prepare-se para o próximo nível.</p>' +
+          '<button type="button" class="btn-acao" id="btnProximoNivel">Ir para o ' + proximoNivel + ' ➔</button>' +
+        '</div>';
+
+      document.getElementById("btnProximoNivel").onclick = function() {
+        nivelAtualIndex++;
+        questaoAtualIndex = 0;
+        carregarQuestao();
+      };
+    }
+
+    function perderVida() {
+      vidas--;
+      const q = bancoNiveis[nivelAtualIndex].questoes[questaoAtualIndex];
+      atualizarCabecalho(q.numero);
+
+      caixaJogoEl.classList.remove("erro-animacao");
+      void caixaJogoEl.offsetWidth;
+      caixaJogoEl.classList.add("erro-animacao");
+
+      if (vidas <= 0) {
+        mostrarTelaFinal(false);
+      }
+    }
+
+    function mostrarTelaFinal(venceu) {
+      cabecalhoEl.style.display = "none";
+
+      const titulo = venceu ? "🏆 VOCÊ ZEROU AS 60 QUESTÕES!" : "💀 GAME OVER!";
+      const cor = venceu ? "#f5c84c" : "#f85149";
+      const mensagem = venceu
+        ? "Incrível! Você completou todas as perguntas dos níveis Fácil, Médio e Difícil!"
+        : "Você caiu nas pegadinhas e perdeu todas as suas vidas.";
+      const textoBotao = venceu ? "Jogar Novamente 🔄" : "Tentar Novamente";
+
+      areaJogoEl.innerHTML =
+        '<div class="tela-status">' +
+          '<h2 style="color: ' + cor + ';">' + titulo + '</h2>' +
+          '<p>' + mensagem + '</p>' +
+          '<button type="button" class="btn-acao" id="btnReiniciar">' + textoBotao + '</button>' +
+        '</div>';
+
+      document.getElementById("btnReiniciar").onclick = function() {
+        nivelAtualIndex = 0;
+        questaoAtualIndex = 0;
+        vidas = 3;
+        carregarQuestao();
+      };
+    }
+
+    carregarQuestao();
+  </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fúria Ancestral — Jogo de Luta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Metal+Mania&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mk.css">
+</head>
+<body>
+  <div id="wrap">
+    <canvas id="game" width="960" height="540"></canvas>
+
+    <!-- MENU PRINCIPAL -->
+    <div id="menu" class="screen active">
+      <h1 class="logo">FÚRIA<span>ANCESTRAL</span></h1>
+      <p class="tag">O TORNEIO DAS SOMBRAS</p>
+      <div class="buttons">
+        <button data-mode="cpu">1 JOGADOR vs CPU</button>
+        <button data-mode="pvp">2 JOGADORES</button>
+        <button id="btnControls">CONTROLES</button>
+        <div class="row">
+          <button id="btnDiff" class="small">CPU: NORMAL</button>
+          <button id="btnSound" class="small">SOM: LIGADO</button>
+        </div>
+      </div>
+      <p class="foot">Teclas 1 ou 2 para começar rápido · Jogue com teclado</p>
+    </div>
+
+    <!-- SELEÇÃO DE LUTADOR -->
+    <div id="select" class="screen">
+      <h2 class="title">ESCOLHA SEU LUTADOR</h2>
+      <div id="roster"></div>
+      <div class="picks">
+        <div id="p1pick"></div>
+        <div id="p2pick"></div>
+      </div>
+      <p id="selectHint" class="hint"></p>
+    </div>
+
+    <!-- CONTROLES -->
+    <div id="controls" class="screen">
+      <h2 class="title">CONTROLES</h2>
+      <div class="ctrl-grid">
+        <table>
+          <tr><th></th><th class="c1">JOGADOR 1</th><th class="c2">JOGADOR 2</th></tr>
+          <tr><td>Mover</td><td><kbd>A</kbd> <kbd>D</kbd></td><td><kbd>←</kbd> <kbd>→</kbd></td></tr>
+          <tr><td>Pular</td><td><kbd>W</kbd></td><td><kbd>↑</kbd></td></tr>
+          <tr><td>Agachar</td><td><kbd>S</kbd></td><td><kbd>↓</kbd></td></tr>
+          <tr><td>Soco</td><td><kbd>F</kbd></td><td><kbd>K</kbd> / <kbd>Num 1</kbd></td></tr>
+          <tr><td>Chute</td><td><kbd>G</kbd></td><td><kbd>L</kbd> / <kbd>Num 2</kbd></td></tr>
+          <tr><td>Especial</td><td><kbd>H</kbd></td><td><kbd>Ç</kbd> / <kbd>Num 3</kbd></td></tr>
+          <tr><td>Defesa</td><td><kbd>E</kbd></td><td><kbd>I</kbd> / <kbd>Num 0</kbd></td></tr>
+        </table>
+        <table>
+          <tr><th colspan="2">GOLPES</th></tr>
+          <tr><td>Gancho (derruba)</td><td><kbd>↓</kbd> + Soco</td></tr>
+          <tr><td>Rasteira (derruba)</td><td><kbd>↓</kbd> + Chute</td></tr>
+          <tr><td>Chute voador</td><td>Pular + Soco/Chute</td></tr>
+          <tr><td>Defesa baixa</td><td><kbd>↓</kbd> + Defesa</td></tr>
+          <tr><td>Especial</td><td>Poder único do lutador</td></tr>
+          <tr><td class="red">FATALIDADE</td><td>No "FINALIZE!": <kbd>↓</kbd> <kbd>→</kbd> + Especial (perto)</td></tr>
+          <tr><td>Pausa</td><td><kbd>Esc</kbd></td></tr>
+        </table>
+      </div>
+      <p class="hint">No modo 1 jogador, as setas e as teclas do P2 também controlam o P1.</p>
+      <button id="btnBack">VOLTAR</button>
+    </div>
+
+    <!-- PAUSA -->
+    <div id="pause" class="screen dim">
+      <h2 class="title big">PAUSADO</h2>
+      <div class="buttons">
+        <button id="btnResume">CONTINUAR</button>
+        <button id="btnQuit">MENU PRINCIPAL</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="mk.js"></script>
+</body>
+</html>
